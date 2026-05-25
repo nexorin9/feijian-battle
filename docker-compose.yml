@@ -1,0 +1,63 @@
+# =============================================================================
+# 飞检备战擂 - Docker Compose 配置
+# 后端 (Node.js/Express) + 前端 (React/Vite) + Nginx 反向代理
+# =============================================================================
+
+services:
+  # 后端 API 服务
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: feijian-backend
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - HOST=0.0.0.0
+      # Webhook 配置（可选）
+      # - WECHAT_WEBHOOK_URL=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx
+      # - DINGTALK_WEBHOOK_URL=https://oapi.dingtalk.com/robot/send?access_token=xxx
+    volumes:
+      # 挂载数据目录（用于历史记录、排行榜等持久化）
+      - backend-data:/app/data
+    networks:
+      - feijian-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # 前端静态文件服务 + Nginx 反向代理
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: feijian-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - feijian-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+# 网络配置
+networks:
+  feijian-network:
+    driver: bridge
+
+# 卷配置（持久化数据）
+volumes:
+  backend-data:

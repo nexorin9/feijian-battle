@@ -1,0 +1,167 @@
+/* App-level styles - most styles moved to index.css and theme.ts */
+
+/* App container */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Route transitions can be added here if needed */
+.route-transition {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Home page specific overrides */
+.home-page {
+  min-height: 100vh;
+  background: var(--color-primary-gradient);
+  padding: var(--spacing-xl);
+}
+
+.home-page h1 {
+  color: var(--color-text-inverse);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Game page specific styles */
+.game-page {
+  min-height: 100vh;
+  background: var(--color-bg-secondary);
+  padding: var(--spacing-xl);
+}
+
+/* Result page */
+.result-page {
+  min-height: 100vh;
+  background: var(--color-bg-secondary);
+  padding: var(--spacing-xl);
+}
+
+/* Common page container */
+.page-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Loading spinner */
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+/* Toast notification container */
+.toast-container {
+  position: fixed;
+  top: var(--spacing-lg);
+  right: var(--spacing-lg);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Modal content */
+.modal-content {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  max-width: 500px;
+  width: 90%;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Fixed warning banner */
+.warning-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 77, 79, 0.95);
+  color: var(--color-text-inverse);
+  text-align: center;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  z-index: 1000;
+  animation: blink 0.5s ease-in-out infinite;
+}
+
+/* Progress bar */
+.progress-bar {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  height: 8px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-md);
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+/* Badge styles */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+
+.badge-success {
+  background: rgba(82, 196, 26, 0.1);
+  color: var(--color-success);
+}
+
+.badge-warning {
+  background: rgba(250, 173, 20, 0.1);
+  color: var(--color-warning);
+}
+
+.badge-error {
+  background: rgba(255, 77, 79, 0.1);
+  color: var(--color-error);
+}
+
+.badge-info {
+  background: rgba(24, 144, 255, 0.1);
+  color: var(--color-info);
+}
+
+/* Score display */
+.score-display {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-4xl);
+  font-weight: 700;
+}
+
+.score-high {
+  color: var(--color-success);
+}
+
+.score-medium {
+  color: var(--color-warning);
+}
+
+.score-low {
+  color: var(--color-error);
+}

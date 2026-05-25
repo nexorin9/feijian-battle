@@ -1,0 +1,41 @@
+{
+  "name": "feijian-battle",
+  "version": "1.0.0",
+  "description": "将医保飞行检查规则库做成随机场景沙盘游戏，玩家（医保办/医务科）在限定时间内针对随机飞检场景准备材料，系统评分并输出备战不足清单。可作为培训教具和科室自评工具。",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/backend/app.js",
+    "dev": "tsx src/backend/app.ts",
+    "test": "jest",
+    "cli": "tsx src/backend/cli.ts",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "docker:restart": "docker-compose restart"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "helmet": "^8.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "uuid": "^14.0.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^25.9.1",
+    "jest": "^30.4.2",
+    "ts-jest": "^29.4.11",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.22.3",
+    "typescript": "^6.0.3"
+  }
+}
